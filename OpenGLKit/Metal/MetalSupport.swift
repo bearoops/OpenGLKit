@@ -33,13 +33,16 @@ enum MetalSupport {
     }
 
     /// 创建渲染管线状态（对应 OpenGL 的 glLinkProgram + glEnable(GL_BLEND) 等状态）
+    /// - Note: MTKView 的 depthStencilPixelFormat 为 .depth32Float，因此所有提交到该
+    ///   framebuffer 的 pipeline 都必须声明 .depth32Float，否则 Metal 校验会断言失败；
+    ///   是否真正启用深度测试由 encoder 的 depthStencilState 决定（未设置即不测深度）。
     static func makePipeline(
         device: MTLDevice,
         library: MTLLibrary,
         vertex: String = "vertexMain",
         fragment: String = "fragmentMain",
         pixelFormat: MTLPixelFormat = .bgra8Unorm,
-        depthEnabled: Bool = false,
+        depthEnabled: Bool = true,
         blending: Bool = false,
         additive: Bool = false
     ) throws -> MTLRenderPipelineState {
