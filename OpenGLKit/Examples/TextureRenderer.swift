@@ -100,7 +100,7 @@ final class TextureRenderer: GLExampleRenderer {
 
     /// 8×8 棋盘格 + 四角颜色标记（左上红 / 右上黄 / 左下青 / 右下绿）
     /// 像素按行优先、y = 0 为图片顶部生成。
-    private static func makeCheckerboard(size: Int) -> [UInt8] {
+    static func makeCheckerboard(size: Int) -> [UInt8] {
         var pixels = [UInt8](repeating: 0, count: size * size * 4)
         let cells = 8
         let cell = size / cells
